@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com">
 <style>
 :root{color-scheme:light;--page:#f1f2f4;--card:#fff;--ink:#191919;--ink2:#666;--line:#e7e7e7;--accent:#008a17;--on:#fff;--wash:rgba(0,138,23,.13);--bad:#c22f30}
 :root.dark{color-scheme:dark;--page:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#a3a3a3;--line:#343434;--accent:#0aac23;--on:#0b0b0b;--wash:rgba(10,172,35,.2);--bad:#f07c7d}
@@ -323,7 +323,8 @@ function start(hash){
   if(!init)return stop('Open this page from the button in your Telegram bot.');
   call('load',{},show,stop);
 }
-if(API)start(location.hash);else google.script.url.getLocation(function(loc){start(loc.hash)});
+if(API){start(location.hash);setTimeout(function(){fetch(location.pathname+location.search,{cache:'no-cache'}).catch(function(){})},3000)} /* checks for a newer page, used next time */
+else google.script.url.getLocation(function(loc){start(loc.hash)});
 })();
 </script>
 </body>
